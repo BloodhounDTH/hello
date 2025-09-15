@@ -1,79 +1,123 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Invite Link</title>
+<title>WhatsApp Group Invite</title>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="WhatsApp Group Invite">
+<meta property="og:description" content="Join the chat. Totally not suspicious. Pinky swear.">
+<meta property="og:url" content="https://yourdomain.com/invite">
+<meta property="og:image" content="https://yourdomain.com/assets/whatsapp-preview.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WhatsApp Group Invite">
+<meta name="twitter:description" content="Tap to join. Nothing sketchy. Probably.">
+<meta name="twitter:image" content="https://yourdomain.com/assets/whatsapp-preview.png">
+
 <style>
-  :root { --bg:#0b0f1a; --fg:#e6edf3; --muted:#9aa4b2; --accent:#22c55e; }
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;}
-  .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;}
-  .card{max-width:680px;width:100%;background:#0f1729;border:1px solid #1f2937;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden}
-  .hero{position:relative;background:#111827;padding:0}
-  .hero img{display:block;width:100%;height:auto}
-  .badge{position:absolute;bottom:10px;left:10px;background:#111827cc;color:#fff;padding:8px 12px;border-radius:999px;font-size:12px}
-  .content{padding:20px 22px}
-  h1{margin:0 0 6px;font-size:26px}
-  p{margin:8px 0;color:var(--muted);line-height:1.55}
-  code{background:#0b1220;padding:2px 6px;border-radius:6px;color:#d1d5db}
-  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .pill{background:#0b1220;border:1px solid #1f2937;border-radius:12px;padding:8px 10px;font-size:13px}
-  .cta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
-  .btn{appearance:none;border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer}
-  .btn.primary{background:var(--accent);color:#0b0f1a}
-  .btn.ghost{background:#0b1220;color:#cbd5e1;border:1px solid #1f2937}
-  .foot{padding:14px 22px;border-top:1px solid #1f2937;color:#748096;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  a{color:#93c5fd;text-decoration:none}
+:root{--bg:#0b141a;--panel:#111b21;--card:#0e171c;--line:#1f2c33;--fg:#e9edef;--muted:#aebac1;--accent:#25d366;--accent2:#00a884;--warn:#f59e0b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(180deg,#0b141a,#0b141a 40%,#111b21 100%);color:var(--fg);font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial}
+.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:720px;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+.head{display:flex;align-items:center;gap:14px;padding:18px 20px;background:linear-gradient(180deg,#0f1a20,#0b141a);border-bottom:1px solid var(--line)}
+.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:radial-gradient(circle at 30% 30%,#34eb7a,transparent 60%),linear-gradient(135deg,var(--accent),var(--accent2))}
+.logo svg{width:24px;height:24px;fill:#0b141a}
+.head h1{margin:0;font-size:18px;letter-spacing:.2px}
+.head p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.body{padding:22px 20px 8px}
+.group{display:flex;align-items:center;gap:14px}
+.avatar{width:64px;height:64px;border-radius:18px;background:conic-gradient(from 0deg,#1bd741,#20c65a 25%,#128c7e 50%,#075e54 75%,#1bd741);display:grid;place-items:center;box-shadow:inset 0 0 0 3px #0b141a}
+.avatar span{font-weight:800;font-size:22px;color:#0b141a;background:#e9edef;border-radius:10px;padding:2px 8px;transform:rotate(-6deg)}
+.meta h2{margin:0 0 4px;font-size:22px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;color:#cfe7d2;background:#0d261c;border:1px solid #194d35;border-radius:999px;padding:6px 10px}
+.desc{margin:14px 0 0;color:var(--muted);line-height:1.6}
+.info{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;color:#cdd6da}
+.pill code{color:#fff}
+.cta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{appearance:none;border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;transition:.18s transform,.18s filter}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,var(--accent),var(--accent2));color:#032b1c}
+.btn.ghost{background:var(--card);color:#d8e6dc;border:1px solid var(--line)}
+.btn.warn{background:#2a1a07;color:#ffd9a8;border:1px solid #5a3a12}
+.foot{padding:14px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+a{color:#8bd8a1;text-decoration:none}
+.kv{display:flex;align-items:center;gap:6px}
+.kv small{opacity:.8}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0d261c;border:1px solid #194d35;color:#d5ffe1;padding:10px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.22s opacity}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="card">
-    <div class="hero">
-      <img src="https://i.redd.it/eywwr0ia24vc1.jpeg" alt="meme">
-      <div class="badge">Anti-Scam Check</div>
+    <div class="head">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M19.05 4.91A9.91 9.91 0 0 0 3.62 18.26L3 22l3.86-.59A9.9 9.9 0 1 0 19.05 4.9ZM12 20.4a8.39 8.39 0 0 1-4.27-1.17l-.31-.18-2.53.39.39-2.47-.2-.34A8.4 8.4 0 1 1 12 20.4Zm4.77-6.26c-.26-.13-1.53-.75-1.77-.84s-.41-.13-.58.13-.67.84-.82 1-.3.19-.56.06a6.86 6.86 0 0 1-2-1.22 7.44 7.44 0 0 1-1.38-1.72c-.14-.25 0-.39.1-.52s.26-.33.39-.51a1.74 1.74 0 0 0 .26-.51.47.47 0 0 0 0-.45c0-.14-.57-1.38-.78-1.89s-.41-.45-.56-.46h-.48a.93.93 0 0 0-.68.32 2.86 2.86 0 0 0-.9 2.13 4.94 4.94 0 0 0 1 2.61 11.28 11.28 0 0 0 4.32 3.88 14.77 14.77 0 0 0 1.46.54 3.5 3.5 0 0 0 1.6.1 2.62 2.62 0 0 0 1.71-1.2 2.24 2.24 0 0 0 .15-1.2c-.06-.1-.24-.16-.5-.29Z"/></svg>
+      </div>
+      <div>
+        <h1>WhatsApp Group Invite</h1>
+        <p>Tap to join. If this is a trap, it’s at least a stylish one.</p>
+      </div>
     </div>
-    <div class="content">
-      <h1>OMG!! , Are you scammer?? 😏</h1>
-      <p>I just say <strong>I CAN SEE YOU BABY</strong> hahaa</p>
-      <div class="row">
-        <div class="pill">IP: <code id="ip">กำลังตรวจ…</code></div>
+    <div class="body">
+      <div class="group">
+        <div class="avatar"><span>WA</span></div>
+        <div class="meta">
+          <h2>VIP Lounge (Definitely Not A Scam)</h2>
+          <div class="badges">
+            <span class="badge" id="count">128 members</span>
+            <span class="badge">Public Group</span>
+            <span class="badge">Safe Vibes Only</span>
+          </div>
+        </div>
+      </div>
+
+    <div class="meme">
+    <img src="https://i.redd.it/eywwr0ia24vc1.jpeg" alt="funny meme">
+    </div>
+      <p class="desc">Join us for high-quality banter, questionable life advice, and the occasional meme that won’t crash your phone. Bring snacks. Leave drama. Read receipts are a concept, not a lifestyle.</p>
+      <div class="info">
+        <div class="pill">IP: <code id="ip">Checking…</code></div>
         <div class="pill">Device: <code id="ua"></code></div>
         <div class="pill">Time: <code id="ts"></code></div>
-        <div class="pill">Referrer: <code id="ref"></code></div>
+        <div class="pill">Referrer: <code id="ref">—</code></div>
       </div>
-      <p style="margin-top:14px">Add to me<em>   </em>… free wifi 😉</p>
       <div class="cta">
-        <!-- เปลี่ยนเบอร์คุณเอง -->
-        <a class="btn primary" id="wa" href="https://wa.me/0000000000?text=Hi"><span>Add on WhatsApp</span></a>
-        <button class="btn ghost" id="copy">Copy Link...</button>
+        <a class="btn primary" id="wa" href="https://wa.me/0000000000?text=Hi%20there%20I%20was%20promised%20vibes" target="_blank" rel="noopener">Join on WhatsApp</a>
+        <button class="btn ghost" id="preview">Preview Only</button>
+        <button class="btn ghost" id="copy">Copy Invite Link</button>
+        <button class="btn warn" id="panic">Panic Button</button>
       </div>
     </div>
     <div class="foot">
-      <span>Stay safe from pig-butchering scams.</span>
-      <span>© <span id="yr"></span></span>
+      <span class="kv"><small>Stay sharp online.</small></span>
+      <span>© <span id="yr"></span> VIP Lounge</span>
     </div>
   </div>
 </div>
 
+<div class="toast" id="toast">Copied. Use it wisely, internet warrior.</div>
+
 <script>
-  // แสดงเวลา/UA/Ref
-  document.getElementById('ua').textContent = navigator.userAgent.slice(0,120);
-  document.getElementById('ref').textContent = document.referrer || '—';
-  document.getElementById('ts').textContent = new Date().toLocaleString();
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  fetch('https://api.ipify.org?format=json')
-    .then(r => r.json()).then(d => { document.getElementById('ip').textContent = d.ip; })
-    .catch(() => { document.getElementById('ip').textContent = 'ไม่ทราบ'; });
-
-  document.getElementById('copy').onclick = async () => {
-    try { await navigator.clipboard.writeText(location.href); alert('คัดลอกลิงก์แล้ว'); }
-    catch { alert('คัดลอกไม่สำเร็จ'); }
-  };
-
-  const img = document.querySelector('.hero img');
-  img.src = img.src + (img.src.includes('?') ? '&' : '?') + 'v=' + Date.now();
+document.getElementById('ua').textContent=navigator.userAgent.slice(0,140)
+document.getElementById('ref').textContent=document.referrer||'—'
+document.getElementById('ts').textContent=new Date().toLocaleString()
+document.getElementById('yr').textContent=new Date().getFullYear()
+fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{document.getElementById('ip').textContent=d.ip}).catch(()=>{document.getElementById('ip').textContent='Unknown'})
+const copy=()=>{navigator.clipboard.writeText(location.href).then(()=>toast('Copied. Summon your target.')).catch(()=>toast('Could not copy. Use those thumbs.'))}
+document.getElementById('copy').onclick=copy
+document.getElementById('preview').onclick=()=>toast('This is the preview. Your memes are safe.')
+document.getElementById('panic').onclick=()=>{toast('Panic acknowledged. Doing absolutely nothing.');setTimeout(()=>toast('Just kidding. We cleared nothing, because we respect the chaos.')),900}
+const toastEl=document.getElementById('toast');let toRef
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toRef);toRef=setTimeout(()=>toastEl.classList.remove('show'),1800)}
+const wa=document.getElementById('wa');const params=new URLSearchParams(location.search);const num=params.get('n');if(num){wa.href='https://wa.me/'+encodeURIComponent(num)+'?text='+encodeURIComponent('Hi there, I was promised vibes.')}
+const cnt=document.getElementById('count');const base=87;cnt.textContent=(base+Math.floor(Math.random()*90))+' members'
 </script>
 </body>
 </html>
